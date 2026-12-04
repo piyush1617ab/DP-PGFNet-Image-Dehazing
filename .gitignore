@@ -1,0 +1,27 @@
+# Datasets (download Dense-Haze separately)
+data/
+*.zip
+
+# Scratch & temporary files
+scratch/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Intermediate build scripts & draft outputs
+build_*.py
+compile_*.py
+update_*.py
+package_deliverables.py
+generate_*.py
+overleaf_package/
+standard_paper_overleaf/
+Dehazing_DS_GLAN_Research_Paper.*
+Dehazing_DS_GLAN_Research_Report.pdf
+Dehazing_DS_GLAN_Springer_SIVP_Paper*.pdf
+DP_PGFNet_Standard_Research_Paper.pdf
+dehazing_base_paper_reproduction*.ipynb
+dehazing_all_datasets_evaluation*.ipynb
+dehazing_auto_datasets_paper_check.ipynb
+checkpoints/ds_glan_trained.pth
+checkpoints/ds_glan_dense_haze_best.pth

@@ -114,7 +114,7 @@ class DehazingCompoundLoss(nn.Module):
         self.w_smooth = lambda_smoothness
         self.w_residual = lambda_residual
 
-        self.perceptual_module = VGGPerceptualLoss(device=device)
+        self.perceptual_module = VGGPerceptualLoss(device=device) if lambda_perceptual else None
 
     def forward(
         self,
@@ -153,7 +153,8 @@ class DehazingCompoundLoss(nn.Module):
         loss_ssim = ssim_loss_fn(I_pred_clipped, clean_rgb)
 
         # 4. Perceptual loss
-        loss_perceptual = self.perceptual_module(I_pred_clipped, clean_rgb)
+        loss_perceptual = (self.perceptual_module(I_pred_clipped, clean_rgb)
+                           if self.perceptual_module is not None else 0.0)
 
         # 5. Edge-aware smoothness
         loss_smooth = edge_aware_smoothness_loss(A_pred, hazy_rgb)

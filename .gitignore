@@ -25,3 +25,5 @@ dehazing_all_datasets_evaluation*.ipynb
 dehazing_auto_datasets_paper_check.ipynb
 checkpoints/ds_glan_trained.pth
 checkpoints/ds_glan_dense_haze_best.pth
+
+/runs/
